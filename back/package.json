@@ -7,7 +7,8 @@
   "type": "module",
   "main": "index.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node --env-file-if-exists=.env index.ts",
+    "sync": "node --env-file-if-exists=.env index.ts sync"
   },
   "dependencies": {
     "express": "^5.3.0",
