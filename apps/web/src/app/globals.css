@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  --surf-ink: #1e1b4b;
+  --surf-muted: #64748b;
+  --surf-surface: #ffffff;
+  --surf-canvas: #fcfcfd;
+  --surf-sky: #e0f2fe;
+  --surf-sky-strong: #bae6fd;
+  --surf-lavender: #ddd6fe;
+  --surf-lavender-soft: #e8e5f8;
+  --surf-peach: #fed7aa;
+  --surf-mint: #ccfbf1;
+  --surf-butter: #fef9c3;
+}
+
+body {
+  color: var(--surf-ink);
+  background-color: var(--surf-canvas);
+  background-image:
+    linear-gradient(to right, var(--surf-lavender-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surf-lavender-soft) 1px, transparent 1px);
+  background-size: 28px 28px;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
