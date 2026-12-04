@@ -39,5 +39,5 @@ app.get('/init', (req: Request, res: Response) => {
     datas.forEach(saveSpot);
 });
 
-app.listen(3000);
+app.listen(3001);
 console.log("API lancée");
