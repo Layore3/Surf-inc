@@ -152,29 +152,47 @@ function renderStarIcon(isFavorite: boolean): ReactElement {
   );
 }
 
-function renderSunCloudIcon(): ReactElement {
-  return createElement(
-    "svg",
-    {
-      width: 28,
-      height: 28,
-      viewBox: "0 0 24 24",
-      fill: "none",
-      stroke: "#2196F3",
-      strokeWidth: 1.9,
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      "aria-hidden": true,
-    },
-    createElement("circle", { cx: 12, cy: 10, r: 4 }),
-    createElement("path", {
-      d: "M12 2v2M4.93 4.93l1.41 1.41M2 10h2M19.07 4.93l-1.41 1.41M22 10h-2",
-    }),
-    createElement("path", {
-      d: "M7 19h10a3 3 0 0 0 .5-5.96 4 4 0 0 0-7.75-1.04A3 3 0 0 0 7 19Z",
-      stroke: "#0D47A1",
-    }),
-  );
+function renderIcon(weather: string): ReactElement {
+  if (weather === "Soleil ou soleil couvert") {
+    return createElement(
+      "svg",
+      {
+        width: 28,
+        height: 28,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "#2196F3",
+        strokeWidth: 1.9,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": true,
+      },
+      createElement("path", {
+        d: "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z",
+      }),
+    );
+  }
+
+  if (weather === "Pluie") {
+    return createElement(
+      "svg",
+      {
+        width: 28,
+        height: 28,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "#2196F3",
+        strokeWidth: 1.9,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": true,
+      },
+      createElement("circle", { cx: 12, cy: 12, r: 5 }),
+      createElement("path", {
+        d: "M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77",
+      }),
+    );
+  }
 }
 
 function renderMetricItem(
@@ -321,7 +339,7 @@ export function SurfSpot({
             "flex min-h-[7rem] flex-col items-center justify-center gap-2 rounded-2xl border border-[#90CAF9] bg-[#E3F2FD]/65 px-5 py-5 text-center md:min-h-[9rem] md:gap-3 md:px-8 md:py-7",
           "aria-label": "Météo du spot",
         },
-        renderSunCloudIcon(),
+        renderIcon(apiConditions.weather),
         createElement(
           "p",
           {
