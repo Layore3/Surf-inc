@@ -360,7 +360,7 @@ export function SurfSpot({
               ? "inline-flex min-w-[9.5rem] items-center justify-center rounded-full border border-[#0D47A1] bg-[#0D47A1] px-7 py-2.5 text-sm font-semibold text-[#FFFFFF] shadow-sm transition-colors md:min-w-[15rem] md:px-10 md:py-3 md:text-base"
               : "inline-flex min-w-[9.5rem] items-center justify-center rounded-full border border-[#0D47A1]/30 bg-[#2196F3] px-7 py-2.5 text-sm font-semibold text-[#FFFFFF] shadow-sm transition-colors hover:bg-[#0D47A1] md:min-w-[15rem] md:px-10 md:py-3 md:text-base",
           },
-          "J'y suis",
+          isCheckedIn ? "Je pars" : "J'y suis",
         ),
       ),
     ),
