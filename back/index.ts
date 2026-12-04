@@ -1,8 +1,12 @@
 import './db/database.js'
 import express, { type Response, type Request, Express } from 'express';
-import { getSpots, saveSpot } from './service/SpotService.js';
+import { getSpot, getSpots, saveSpot } from './service/SpotService.js';
+import cors from "cors";
 
 var app: Express = express();
+
+app.use(cors());
+app.use(express.json());
 
 app.get('/api/spots', async (req: Request, res: Response) => {
     res.json(await getSpots());
@@ -37,6 +41,11 @@ app.get('/init', (req: Request, res: Response) => {
     ]
 
     datas.forEach(saveSpot);
+});
+
+app.get('/api/spots/:id', async (req: Request, res: Response) => {
+    const id = req.params.id;
+    res.json(await getSpot(id));
 });
 
 app.listen(3001);

@@ -6,6 +6,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { Spot } from "../spots";
 
 export interface SpotReportJson {
   nom: string;
@@ -25,6 +26,8 @@ export interface WeatherApiConditions {
 export interface SurfSpotProps {
   reports?: readonly SpotReportJson[];
   apiConditions?: WeatherApiConditions;
+  name: string;
+  region: string;
 }
 
 // TODO: Replace with live data once the weather/wind/swell API is available.
@@ -231,6 +234,8 @@ function renderMetricItem(
 export function SurfSpot({
   reports = SAMPLE_SPOT_REPORTS,
   apiConditions = TEST_API_CONDITIONS,
+  name = "", 
+  region = ""
 }: SurfSpotProps) {
   const [isFavorite, setIsFavorite] = useState(false);
   const [checkedInAtMinutes, setCheckedInAtMinutes] = useState<number | null>(
@@ -268,8 +273,8 @@ export function SurfSpot({
       : [
           ...reports,
           {
-            nom: primarySpot.nom,
-            region: primarySpot.region,
+            nom: name,
+            region: region,
             frequentation: primarySpot.frequentation,
             pollution: primarySpot.pollution,
             time: formatMinutesToTime(checkedInAtMinutes),
@@ -308,7 +313,7 @@ export function SurfSpot({
               className:
                 "truncate text-xl font-bold text-[#0D47A1] md:text-2xl lg:text-3xl",
             },
-            primarySpot.nom,
+            name,
           ),
           createElement(
             "p",
@@ -316,7 +321,7 @@ export function SurfSpot({
               className:
                 "mt-0.5 text-xs font-medium text-[#0D47A1]/75 md:text-sm",
             },
-            primarySpot.region,
+            region,
           ),
         ),
         createElement(

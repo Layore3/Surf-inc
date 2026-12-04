@@ -1,6 +1,10 @@
-import { SurfSpot } from "@/app/SurfSpot";
-import './spots'
+"use client";
+import SpotCardList from "./spot/SpotCardList";
 
 export default function Home() {
-  return <SurfSpot />;
+  return (
+    <>
+      <SpotCardList />
+    </>
+  );
 }
